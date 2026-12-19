@@ -1,0 +1,27 @@
+
+--- peak_disks.py ---
+3339913 < 10^9 Delta_1 < 3339915
+1081047 < 10^9 Delta_2 < 1081050
+527537 < 10^9 Delta_3 < 527541
+311425 < 10^9 Delta_4 < 311430
+205281 < 10^9 Delta_5 < 205288
+145421 < 10^9 Delta_6 < 145429
+108380 < 10^9 Delta_7 < 108390
+83879 < 10^9 Delta_8 < 83890
+66836 < 10^9 Delta_9 < 66847
+Verified 864 disks for 27 polynomials.
+
+--- schedules.py ---
+Periodic cases: 120. Closed paths with unique schedules: 634.
+Finite schedule pairs with both rounded midpoints verified: 262762.
+
+--- spectra.py ---
+Coprime pairs, 2 <= b <= 12: 45
+States checked: 46132
+Exact exterior-power traces, b <= 9 and 1 <= n <= 12: 1164
+Exact Hermite rows: 4
+
+--- boundaries.py ---
+Verified both prefix and integer counts for 1053 cases (663471 inputs).
+
+All four finite checks passed. The proofs are in the paper.

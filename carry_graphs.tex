@@ -1,0 +1,1068 @@
+% Standalone preprint source. Compile with pdfLaTeX, at least twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{microtype,xcolor,fancyhdr,placeins}
+\definecolor{navy}{HTML}{16374C}
+\definecolor{accent}{HTML}{08625B}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=accent,urlcolor=accent,
+  pdftitle={Entropy peaks in ternary carry graphs: component spectra and Cantor intersections},
+  pdfkeywords={Abram Bolshakov Lagarias Remark 4.6, carry graphs, 3-adic Cantor set, Hausdorff dimension, Mahler measure, trinomials, topological entropy},pdfauthor={Timofei Iuzhakov},
+  pdfsubject={Unimodality and exact maximizing depths in the Abram-Bolshakov-Lagarias carry graphs}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape\color{navy}Entropy peaks in ternary carry graphs}
+\fancyhead[R]{\footnotesize\color{navy}T. Iuzhakov}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\linespread{1.045}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\floatpagefraction}{.74}
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=5000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\lzero}{\lambda_0}
+\newcommand{\lret}{\lambda_*}
+\newcommand{\la}{\lambda}
+\begin{document}
+\begin{center}
+  {\large\scshape\color{accent}Timofei Iuzhakov\par}
+  \vspace{13pt}
+  {\LARGE\bfseries\color{navy}Entropy peaks in ternary carry graphs\par}
+  \vspace{7pt}
+  {\large Component spectra and Cantor intersections\par}
+  \vspace{12pt}
+  {\small Version 1.0.0 \quad $\cdot$ \quad 19 December 2026\par}
+\end{center}
+\thispagestyle{plain}
+\begin{abstract}
+We settle the two predictions in Remark~4.6 of Abram, Bolshakov and
+Lagarias for the carry graphs of $P_k=1+2\cdot3^k$. At depth $j\ge1$
+the component entropy increases strictly from $k=2j$ to $k=6j+1$
+and decreases strictly thereafter. The maximizing depth is
+nondecreasing in $k$, with a tie exactly for $k\equiv4\pmod6$.
+We model the components by particles on a cycle. Passage times
+give a concavity inequality for pressure, and exterior powers give
+a formula for every component radius.
+
+For the more general multipliers $1-3^{ga}+3^{gb}$ with $0<a<b$
+coprime, one trinomial determines three growth rates. These govern
+the unrestricted graph, paths accessible from zero and paths
+returning to zero. The real and $3$-adic Cantor intersection
+dimensions agree exactly when $|b-2a|\le3$. We determine the
+joint limit set of the two dimensions as $b$ tends to infinity.
+\end{abstract}
+
+\section{Two questions about entropy}\label{intro}
+Let $\Sigma\subset\Z_3$ be the set of $3$-adic integers with ternary
+digits in $\{0,1\}$. Given a positive integer $M$, put
+\[
+ C(1,M)=\{x\in\Sigma:Mx\in\Sigma\},\qquad d_3(M)=\HH C(1,M).
+\]
+We use the usual $3$-adic metric and natural logarithms unless a
+base is indicated. In the carry graph for $M$, a state $u$ records
+the incoming carry. An input digit $e\in\{0,1\}$ gives an edge to
+$v$ if $u+Me=3v+f$ with $f\in\{0,1\}$. We start at $u=0$.
+Infinite input sequences in this graph describe $C(1,M)$.
+The entropy of a strongly connected component is the logarithm
+of the spectral radius of its adjacency matrix.
+
+Abram, Bolshakov and Lagarias~\cite[Proposition~4.4 and
+Remarks~4.5--4.6]{ABL} studied the family
+\[
+                 P_k=1+2\cdot3^k,\qquad k\ge1.
+\]
+The reachable components form a chain, numbered from depth zero
+at the initial component to depth $\lfloor k/2\rfloor$.
+Write $h_{k,j}$ for the entropy at depth $j$ and
+$h_k=\max_j h_{k,j}$. They asked how the entropy varies with $k$
+at fixed depth, and how the depth giving the largest entropy changes
+with $k$. We use the numbering of the arXiv version of~\cite{ABL}.
+
+\begin{theorem}[Entropy peaks]\label{peak}
+For each $j\ge1$ the component first occurs at $k=2j$, with
+$h_{2j,j}=0$. Its unique maximum occurs at $k=6j+1$. More precisely,
+\[
+ \begin{aligned}
+ h_{k+1,j}&>h_{k,j} &&(2j\le k<6j+1),\\
+ h_{k+1,j}&<h_{k,j} &&(k\ge6j+1).
+ \end{aligned}
+\]
+At depth zero the entropy decreases strictly from $k=1$.
+For every $k\ge1$,
+\begin{equation}\label{champions}
+ \argmax_j h_{k,j}
+ =\left[\left\lfloor\frac{k+1}{6}\right\rfloor,
+        \left\lfloor\frac{k+2}{6}\right\rfloor\right]\cap\Z .
+\end{equation}
+Thus every choice of maximizing depth is nondecreasing. There are
+two choices exactly when $k\equiv4\pmod6$.
+\end{theorem}
+
+The initial index $2j-2$ printed in Remark~4.6(1) corresponds
+to numbering the components from one. With $j$ starting at zero
+as in Proposition~4.4, the first admissible index is $2j$ for $j\ge1$.
+
+The proof uses two descriptions of the same graph. With
+$N=k+1$ and $r=2j+1$ we have $r$ particles going around a directed
+cycle of $N$ sites. One site permits a wait. The times of successive
+departures from this site satisfy linear inequalities whose right
+sides depend affinely on $N$. A discrete midpoint inequality then
+makes the pressure per departure concave in $N$. This rules out
+secondary peaks. To locate the maximum exactly we compare only
+three consecutive lengths, using the following spectral formula.
+
+\begin{theorem}[Component radii]\label{pk}
+Order the roots of $p_k(z)=z^{k+1}-z^k-1$ so that
+$|z_1|\ge\cdots\ge |z_{k+1}|$, counting multiplicities. Then
+\begin{equation}\label{product}
+   h_{k,j}=\sum_{i=1}^{2j+1}\log|z_i|,\qquad
+   h_k=\log\M(p_k),\qquad d_3(P_k)=\frac{h_k}{\log3}.
+\end{equation}
+Here $\M(P)=\prod_{\alpha:P(\alpha)=0}\max(1,|\alpha|)$ for a
+monic polynomial $P$, with roots counted with multiplicity.
+\end{theorem}
+
+\subsection{Which growth rate governs an intersection?}
+Let $K$ be the usual middle-thirds Cantor set in $[0,1]$ with digits
+$0,2$, and let $\D$ be the nonnegative integers with ternary digits
+$0,1$. Put
+\[
+ d_{\R}(M)=\HH\{x\in K:Mx\in K\},\qquad
+ A_M(n)=\#\{0\le X<3^n:X,MX\in\D\}.
+\]
+In the real problem we require $Mx$ itself to belong to $K$.
+There is no reduction modulo one. Since
+$P_k=1-3^k+3^{k+1}$, the natural extension of this family has
+two delays,
+\begin{equation}\label{family}
+ M=1-3^{ga}+3^{gb},\qquad 0<a<b,\quad \gcd(a,b)=1,\quad g\ge1
+\end{equation}
+with integer parameters. Define
+\begin{equation}\label{trinomial}
+ Q_{a,b}(z)=z^b+(-1)^a z^{b-a}-1,\qquad
+ R_i=\prod_{\ell=1}^{i}|\alpha_\ell|,\qquad R_0=1,
+\end{equation}
+where the roots $\alpha_\ell$ of $Q_{a,b}$ are ordered as in
+Theorem~\ref{pk}. We use the three numbers
+\begin{equation}\label{rates}
+ \lambda=\M(Q_{a,b}),\qquad
+ \lzero=\max_{\substack{0\le i\le a\\i\equiv a\ (2)}}R_i,\qquad
+ \lret=R_a .
+\end{equation}
+Arguments $(a,b)$ are suppressed when clear.
+
+\begin{theorem}[Three growth rates]\label{three}
+For the multiplier \eqref{family},
+\begin{align}
+  d_3(M)&=\log_3\lzero(a,b),&
+  d_{\R}(M)&=\log_3\lzero(b-a,b),\label{dimensions}\\
+  A_M(n)&\sim C_M\lret^n &&(n\to\infty),\quad C_M>0.\label{integers}
+\end{align}
+The maximum of the two dimensions is $\log_3\lambda$ and the
+minimum is $\log_3\lret$. In particular,
+\[
+ \begin{array}{c|c}
+  b-2a>3&d_3(M)<d_{\R}(M)\\
+  |b-2a|\le3&d_3(M)=d_{\R}(M)\\
+  b-2a<-3&d_3(M)>d_{\R}(M).
+ \end{array}
+\]
+\end{theorem}
+
+Wahba~\cite{W} gives the real zero-prefix reduction, the splitting
+into residue classes, reversal of the full graphs and the following
+example of asymmetric reachability. Our component formulas give
+the criterion above for all coprime pairs.
+The pairs $(2,9)$ and $(7,9)$ have the same
+unrestricted growth rate. At $g=1$ they give $19675$ and $17497$.
+In the first case the fastest component is inaccessible in the
+$3$-adic problem. In the second it is inaccessible in the real
+problem. Section~\ref{general} explains this asymmetry using
+the direction of reading.
+
+\subsection{Context and organization}
+Abram and Lagarias~\cite{AL} developed finite graph methods for
+multiplicative translates of $\Sigma$. The component structure and
+computations of~\cite{ABL} motivate the present questions. We use a
+particle description related to the fermionic transfer matrices in
+the triangular Ising model~\cite{NCL}. Here waiting is permitted
+only at one distinguished site. Related restricted permutations on
+$\Z$ with allowed displacements $\{0,N-1,N\}$ occur in Li and
+Schmidt~\cite[Example~5.10]{LS}, where the unrestricted growth
+is given by a maximum over two determinants. We must retain each
+individual particle number as the cycle length varies.
+
+Sections~\ref{particles}--\ref{compare} prove Theorems~\ref{pk}
+and~\ref{peak}. The analytic comparison uses the known oscillation
+of trinomial Mahler measures~\cite{VG}, with an explicit remainder
+derived here. Sections~\ref{general}--\ref{ends} prove
+Theorem~\ref{three}. Section~\ref{gap} gives a sharp second value
+in a class of multipliers studied by Wahba~\cite{W} and distinguishes
+the two assertions of his Parry gap hypothesis. Section~\ref{limits}
+determines all joint limits of the dimensions in~\eqref{dimensions}.
+
+
+\section{Particles and the component formula}\label{particles}
+
+\subsection{The carry states}
+Before reading the next digit keep the last $N=k+1$ input bits
+$w_0,\ldots,w_k$, oldest first, padding the past with zeros.
+The new bit $e$ must satisfy
+\begin{equation}\label{local}
+               e-w_1+w_0\in\{0,1\}.
+\end{equation}
+In fact the signed expression $1-3^k+3^{k+1}$ gives raw digits
+in $\{-1,0,1,2\}$. Up to the first violation they equal the output
+digits, with zero signed carry. Either violating value gives a
+genuine digit $2$ modulo three. On a legal prefix of length $n$,
+with input and output integers $X_n,Y_n$, the ordinary carry is
+\[
+  \frac{P_kX_n-Y_n}{3^n}
+  =\sum_{i=0}^k3^i w_i-\sum_{i=1}^k3^{i-1}w_i
+  =w_0+2\sum_{i=1}^k3^{i-1}w_i .
+\]
+This follows by retaining the terms beyond the prefix in the
+two shifted copies. Parity recovers $w_0$ and the remaining ternary
+digits recover the other bits. Every history is reachable. From
+the all-zero state one can append $N$ ones. To obtain an arbitrary
+target, first establish the constant history given by its first bit,
+then append the target. At each step the two old bits tested
+in~\eqref{local} agree, including at the last step. This identifies
+the history graph with the reachable carry graph.
+
+\begin{lemma}\label{paths}
+For a finite history graph with a specified initial state and at
+most one outgoing edge per digit, let $\rho>0$ be the largest
+component radius accessible from that state. Its infinite input
+sequences in the ternary metric have Hausdorff dimension
+$\log_3\rho$.
+\end{lemma}
+\begin{proof}
+The prefix count is at most $O((1+n)^d\rho^n)$ for some fixed
+$d$, by triangularizing the reachable adjacency matrix. For the
+reverse bound, follow a fixed path to a maximizing component.
+Within it use transition probability $v_y/(\rho v_x)$ on each
+edge from $x$ to $y$, where $v$ is a positive right Perron vector
+for the row-source adjacency matrix. The probabilities telescope,
+and each digit prefix specifies at most one path. Thus each cylinder
+of length $n$ has mass at most $C\rho^{-n}$. The mass distribution
+bound proves the result.
+\end{proof}
+
+\subsection{The particle number}
+Write $\oplus$ for addition modulo two and set
+\[
+ d_i=w_i\oplus w_{i+1}\quad(0\le i<k),\qquad
+ d_k=1\oplus w_k\oplus w_0,\qquad r=\sum_{i=0}^k d_i .
+\]
+The occupied sites are the indices with $d_i=1$. Each odd subset
+occurs and has exactly two complementary lifts to histories.
+Appending $1-w_0$ is always legal, and rotates every site
+$i\mapsto i-1\bmod N$. Appending $w_0$ is allowed if $d_0=0$.
+In this case the last two new bits of the configuration are
+$(1-d_k,1)$ instead of $(d_k,0)$. If $d_k=1$ the particle at $k$
+waits, with all others moving. If $d_k=0$ two particles are added.
+
+Hence $r$ cannot decrease. There are exactly $\lfloor k/2\rfloor+1$
+distinct possible values of $r$, and the same number of components
+by~\cite[Proposition~4.4]{ABL}. It follows that one component
+corresponds to each value, and the component at depth $j$ has
+$r=2j+1$. The argument in Section~\ref{general} will also give the
+component count directly. At fixed $r$, the dynamics are a cyclic
+move of all particles, with the option for the particle at
+$v=k$ to wait if no collision results. Each configuration path
+lifts uniquely once its initial history is specified. The two
+path counts thus differ by a factor of two, so their exponential
+growth rates coincide.
+
+\subsection{Exterior powers}
+With source in the column, the one-particle matrix is
+\[
+ T e_i=e_{i-1\bmod N}+\one_{\{i=k\}}e_k .
+\]
+Its characteristic polynomial is $p_k$, by expanding the determinant
+along the extra diagonal entry. On the increasing subset basis the
+matrix $\bigwedge^r T$ is the configuration adjacency matrix.
+A collision gives a repeated exterior factor and vanishes. A wrap
+around the cycle has sign $(-1)^{r-1}=1$, since $r$ is odd.
+All and only the permitted moves occur. Triangularization over
+$\mathbb C$ gives the products of $r$ eigenvalues with distinct
+indices, counting multiplicities. Taking the largest modulus gives
+the first equality in~\eqref{product}. The lift argument identifies
+radii. It does not assert equality of the full spectra on histories
+and configurations.
+
+\subsection{Counting roots}
+Write $z=Re^{it}$ with $0\le t\le\pi$. For $R\ge1$ the equation
+$R^k|Re^{it}-1|=1$ has a unique solution exactly when
+$0\le t\le\pi/3$. The radius decreases strictly from the positive
+root to $1$, by monotonicity in $R$ and $t$. Along this curve
+$kt+\arg(z-1)$ increases strictly from $0$ to $(k+2)\pi/3$.
+Indeed, the partial derivatives of the argument in $t$ and $R$ are
+$R(R-\cos t)/|z-1|^2$ and $-\sin t/|z-1|^2$, respectively.
+Consequently the nonreal pairs outside the unit circle are indexed
+by integers $0<\ell<(k+2)/6$. There is a pair on the circle precisely
+when $(k+2)/6$ is integral. All these roots are simple since
+$p'_k(z)=z^{k-1}((k+1)z-k)$.
+
+The number of strictly exterior roots is odd. The largest product
+in~\eqref{product} includes all of them and optionally the pair on
+the circle. This proves~\eqref{champions} and the assertion about
+$\M(p_k)$. Lemma~\ref{paths} proves the last equality of
+Theorem~\ref{pk}. The upper endpoint in~\eqref{champions} equals
+the lower endpoint at $k+1$, proving monotonicity under any
+choice at ties.
+
+\section{Unimodality from departure times}\label{pressure}
+
+Fix $j\ge1$, so $r=2j+1\ge3$, and vary $N\ge r$. We record the
+times at which the distinguished site $v$ is left. The advantage
+of this description is that the dimension of a vector of $q$
+successive time gaps is independent of $N$.
+
+\begin{lemma}\label{times}
+Up to reindexing, the departure times of bi-infinite trajectories
+are exactly the strictly increasing integer sequences $(a_i)_{i\in\Z}$
+satisfying
+\begin{equation}\label{windows}
+      a_{i+r}\ge a_i+N,\qquad a_{i+r-1}\le a_i+N-1
+                  \qquad(i\in\Z).
+\end{equation}
+The times determine the unlabelled trajectory.
+\end{lemma}
+\begin{proof}
+A departure at time $a_i$ means that the particle at $v$ moves at
+that step. There must be a departure in every $N$ consecutive
+steps, since another particle moves deterministically towards $v$
+and cannot enter an occupied site. The departing particle comes
+back at time $a_i+N$. Particles preserve their cyclic order, so its
+next departure is at $a_{i+r}$. The preceding particle must have
+left by $a_i+N-1$.
+
+Conversely, assign departures to particles by index modulo $r$.
+After leaving, a particle makes its deterministic tour at times
+$a_i+1,\ldots,a_i+N-1$ and occupies $v$ from $a_i+N$ through
+$a_{i+r}$ inclusive. The first inequality makes this visit
+nonempty. The second keeps successive visits disjoint. At other
+sites the arrival times are distinct since the departure times
+are distinct. These instructions produce the unique trajectory.
+\end{proof}
+
+For $q\ge1$ let $D_{q,N}$ consist of $(a_1,\ldots,a_q)$ with
+$a_0=0$, gaps in $[1,N-1]$, and all the inequalities
+\eqref{windows} whose endpoints occur in this list. The individual
+gap bound follows for infinite schedules from the second inequality.
+For $s\in\R$ define
+\[
+ Z_{q,N}(s)=\sum_{a\in D_{q,N}}e^{-s a_q},\qquad
+ F_N(s)=\lim_{q\to\infty}\frac1q\log Z_{q,N}(s).
+\]
+
+\begin{lemma}\label{zero}
+The limit exists and is strictly decreasing in $s$. Its unique
+zero is $h_{N-1,j}$.
+\end{lemma}
+\begin{proof}
+Use a finite graph of gaps. Its vertices are the $(r-1)$-tuples
+of positive gaps with sum at most $N-1$. Shift and append a gap
+$g$ if the new tuple is a vertex and the resulting $r$-window
+has sum at least $N$. Put weight $e^{-sg}$ on this edge, forming
+a matrix $B_N(s)$. For $q\ge r-1$, $Z_{q,N}$ is the sum of entries
+of $B_N(s)^{q-r+1}$ with a positive initial weight at each starting
+vertex for its first $r-1$ gaps. A periodic rotation gives a cycle.
+The spectral radius formula therefore yields
+$F_N(s)=\log\rho(B_N(s))$. Increasing $s$ by $\delta>0$ decreases
+$F_N$ by between $\delta$ and $(N-1)\delta$, so a unique zero exists.
+
+Replace each edge of gap $g$ by a separate directed chain of length
+$g$. On bi-infinite paths, visits to the original vertices mark the
+departure times. These times determine the original vertices by the
+previous $r-1$ gaps and determine each intermediate edge.
+Lemma~\ref{times} identifies the schedules with the particle
+trajectories. Both identifications commute with the time shift
+and require only bounded windows for fixed $N,r$. The expanded
+graph thus has entropy $h_{N-1,j}$.
+
+On an irreducible component with a cycle, the expanded adjacency
+matrix has Perron root $e^s$ precisely when the original weighted
+component has Perron root $1$. Indeed the equations along a chain
+reduce the equation at its starting vertex to
+$f(x)=\sum_{e:x\to y} e^{-s g(e)}f(y)$, and a positive solution
+extends along the chains. Take the maximum over components and
+use strict decrease. Transient paths do not change the rate.
+\end{proof}
+
+\begin{proposition}\label{concave}
+For each $s\in\R$ and $N>r$,
+\begin{equation}\label{mid}
+          2F_N(s)\ge F_{N-1}(s)+F_{N+1}(s).
+\end{equation}
+Consequently the maxima of $h_{N-1,j}$ form a finite interval,
+with strict increase before it and strict decrease after it.
+\end{proposition}
+\begin{proof}
+Use the discrete Pr\'ekopa--Leindler inequality
+\cite[Theorem~3]{GRST}. For nonnegative finitely supported
+functions on $\Z^q$ satisfying
+\[
+ f(x)g(y)\le u(\lfloor(x+y)/2\rfloor)\,
+                  v(\lceil(x+y)/2\rceil)
+\]
+with coordinatewise rounding, one has
+$(\sum f)(\sum g)\le(\sum u)(\sum v)$. The one-dimensional
+inequality suffices by induction. Fix the first $q-1$ coordinates
+of $x,y$ and apply it in the last coordinate. The four marginal
+sums then satisfy the same hypothesis in dimension $q-1$.
+
+Take the weights defining $Z$ at $N-1$ and $N+1$ on the left,
+and twice at $N$ on the right, extended by zero off their domains.
+Each constraint is of the form $a_i-a_l\le H(N)$ with $H$ integer
+affine. The average of the two vectors satisfies the constraints
+at $N$. Rounding all coordinates down or all up preserves every
+such inequality, since $H(N)$ is integral. The rounded final
+coordinates add to the sum of the two original final coordinates.
+The exponential weights therefore satisfy the required inequality.
+Take logarithms, divide by $q$ and pass to the limit to get~\eqref{mid}.
+
+By Lemma~\ref{zero}, the superlevel sets of $h_{N-1,j}$ are the
+sets $\{N:F_N(s)\ge0\}$, hence intervals. If adjacent entropies
+agree at $s$, the concave sequence $F_N(s)$ has two adjacent
+zeros. Its successive slopes are nonincreasing, so it is everywhere
+nonpositive. The two entropies must therefore be global maxima.
+
+Finally $h_{N-1,j}=0$ at $N=r$ since the product of all root
+moduli is one. When $N>r$ the log moduli are a nonconstant
+decreasingly ordered list with sum zero, so every proper initial
+sum is positive. The largest modulus is $1+\delta_k$ with
+$\delta_k(1+\delta_k)^k=1$ by the root count above. It decreases
+strictly to one. Thus $h_{k,j}\le r\log(1+\delta_k)$ tends to zero
+at fixed $j$. This proves the proposition. The same positive root
+gives strict decrease at depth zero.
+\end{proof}
+
+\section{Locating the peak}\label{compare}
+At $k=6j,6j+1,6j+2$ the maximizing depth is $j$ by
+\eqref{champions}. Hence all three entropies equal the respective
+logarithmic Mahler measures. Proposition~\ref{concave} reduces the
+proof to showing that the middle value exceeds both neighbors.
+
+\begin{lemma}\label{oscillation}
+Put $L=k+1/2$, $B(t)=2\sin(t/2)$ and
+$h_\infty=(2\pi)^{-1}\int_0^{2\pi}\log^+ B(t)\,dt$, where
+$\log^+x=\log\max(1,x)$. Then
+\begin{equation}\label{osc}
+ \left|h_k-h_\infty-\frac{c_s}{L^2}\right|
+ \le\frac{13\pi}{12L^3},\qquad
+ c_s=-\frac{\sqrt3}{\pi}\sum_{\ell=1}^{\infty}
+             \frac{\cos(\ell(s+2)\pi/3)}{\ell^2},\qquad
+ s=k\bmod6 .
+\end{equation}
+In particular $c_0=c_2=\sqrt3\pi/18$ and $c_1=\sqrt3\pi/12$.
+\end{lemma}
+\begin{proof}
+The second-order oscillation also follows from
+\cite[Theorem~1.3]{VG} applied to the reciprocal trinomial.
+We give details to control the error uniformly. On the unit circle,
+$z^k(z-1)$ has modulus $B$ and phase $Lt+\pi/2$. Put
+$f_\ell=\min(B,B^{-1})^\ell$, extended by zero at the endpoints.
+Jensen's formula, factoring out the larger modulus and expanding
+the remaining logarithm, gives
+\[
+ h_k-h_\infty=-\frac1{2\pi}\sum_{\ell\ge1}\frac1\ell
+      \int_0^{2\pi} f_\ell(t)\cos(\ell Lt+\ell\pi/2)\,dt .
+\]
+The absolute majorant $-\log(1-f_1)$ has only integrable logarithmic
+singularities. Integrate twice by parts, splitting at $\pi/3,5\pi/3$.
+The jumps of $f_\ell'$ are both $-\sqrt3\,\ell$ and the cosines at
+the cuts agree. Endpoint terms vanish, for $\ell=1$ by the cosine
+factor in the term with $f_\ell'$. The jumps give $c_s/L^2$, with
+the stated constants by the Fourier series
+$\sum_{\ell\ge1}\cos(2\pi\ell x)/\ell^2=\pi^2(x^2-x+1/6)$
+on $[0,1]$. The remaining term is
+\[
+ \frac1{2\pi L^2}\sum_{\ell\ge1}\ell^{-3}
+  \int_0^{2\pi} g_\ell(t)\cos(\ell Lt+\ell\pi/2)\,dt,
+\quad
+ g_\ell=f_\ell''=
+ \begin{cases}
+  \ell(\ell-1)B^{\ell-2}-\ell^2 B^\ell/4&B<1,\\
+  \ell(\ell+1)B^{-\ell-2}-\ell^2 B^{-\ell}/4&B>1.
+ \end{cases}
+\]
+The first term for $B<1$ vanishes for $\ell=1$. Split again at
+$\pi$. The variation on each outer interval is at most
+$5\ell^2/4$, and on each inner interval at most $9\ell^2/4$,
+by monotonicity of the powers. The jumps have magnitude $2\ell$
+each and the endpoint traces together cost at most $2\ell^2$.
+The total including endpoints is thus at most $13\ell^2$.
+A third integration by parts bounds the last integral in absolute
+value by $13\ell/L$. Summing $\ell^{-2}$ proves~\eqref{osc}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{peak}]
+Set $L=6j+1/2$. For $j\ge10$ the last lemma gives
+\[
+\begin{aligned}
+ \frac{L^2}{\pi\sqrt3}\big(h_{6j+1}-\max(h_{6j},h_{6j+2})\big)
+ &\ge\frac1{12}\left(\frac L{L+1}\right)^2-\frac1{18}
+                     -\frac{13}{6\sqrt3 L}\\
+ &>\frac1{36}-\frac{29}{18L}>0 .
+\end{aligned}
+\]
+Here $(1+1/L)^{-2}>1-2/L$ and $\sqrt3>3/2$ suffice.
+
+For $1\le j\le9$ we use a finite computer-assisted comparison.
+Table~\ref{disks} gives enclosures of the gap in \emph{radii}
+\[
+       \Delta_j=e^{h_{6j+1}}-\max(e^{h_{6j}},e^{h_{6j+2}}).
+\]
+The accompanying files \texttt{checks/centres.json} and
+\texttt{checks/peak\_disks.py} give the data and an integer verifier.
+For each of the 27 polynomials the certificate supplies $k+1$
+pairwise disjoint disks of radius $R=10^{-10}$ with centers $u$
+on the $10^{-14}$ grid in both coordinates. It checks
+\[
+ |p_k(u)|+(k+1)^2\max(1,|u|+R)^{k-1}R^2<R|p'_k(u)|.
+\]
+The quadratic term bounds the Taylor remainder by the supremum of
+$|p_k''|R^2/2$ on the disk. Rouch\'e's theorem applied to
+$p'_k(u)(z-u)$ gives one zero per disk. There are 864 disks in all.
+Separate decreasing sorts of lower and upper bounds on $|u|\pm R$
+enclose each ordered root modulus, by monotonicity of order
+statistics. Multiplying the first $2j+1$ bounds gives the required
+enclosures by~\eqref{product}. The positive lower bounds and
+Proposition~\ref{concave} finish the proof.
+\end{proof}
+\begin{table}[htbp]
+\centering
+\caption{Strict integer bounds on $10^9\Delta_j$.}\label{disks}
+\begin{tabular}{r rr@{\qquad\qquad}r rr}
+\toprule
+$j$&Lower&Upper&$j$&Lower&Upper\\\midrule
+1&3339913&3339915&6&145421&145429\\
+2&1081047&1081050&7&108380&108390\\
+3&527537&527541&8&83879&83890\\
+4&311425&311430&9&66836&66847\\
+5&205281&205288&&&\\\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Two delays and the full graph}\label{general}
+Let $c=b-a$. On the $2^b$ binary words of length $b$ define
+$G(a,b)$ by the transitions
+\begin{equation}\label{legal}
+ x_0\ldots x_{b-1}\longrightarrow x_1\ldots x_b
+       \quad\text{if}\quad x_b-x_c+x_0\in\{0,1\}.
+\end{equation}
+The delay of the subtracted digit is $a$. We temporarily allow
+all starting states.
+
+\begin{theorem}\label{sectors}
+The components of $G(a,b)$ are indexed by
+$0\le i\le b$, $i\equiv a\pmod2$. Component $i$ has
+$2\binom bi$ vertices and radius $R_i$ from~\eqref{trinomial}.
+All transitions between components go from $i$ to $i-2$, and each
+such step occurs. The vertex $0^b$ lies in component $a$.
+The maximizing indices are exactly those with
+\begin{equation}\label{criterion}
+                      |3i-a-b|\le3
+\end{equation}
+among the indicated indices. The radii of the full graph, the graph
+reachable from $0^b$ and the component of $0^b$ are respectively
+$\lambda,\lzero,\lret$ in~\eqref{rates}.
+\end{theorem}
+
+\subsection{Components}
+Use the cyclic order of indices obtained by adding $a$ modulo $b$.
+For each word mark a subset of indices by
+\[
+        t_j=x_j\oplus x_{j+a\bmod b}\oplus\one_{\{j\ge c\}},
+                   \qquad i=\sum_j t_j .
+\]
+The parity condition follows by summing modulo two. It is sufficient
+since $+a$ is a single cycle. Fixing one bit determines all the others,
+so each subset has two complementary lifts. At $0^b$ there are $a$
+marks.
+
+Appending $1-x_0$ is always legal and rotates the marks by
+$S:j\mapsto j-1\bmod b$. Indeed, precisely the two edges meeting
+position $0$ change their cut indicator under rotation and the
+inverted bit cancels both changes. Appending $x_0$ is legal when
+$x_c=x_0$, that is, $t_c=1$. This toggles $t_c,t_0$ before the
+rotation. It either moves a mark from $c$ to the vacant site $0$ or
+erases two marks.
+
+Both $S$ and $S^{-1}$ are available by repeated rotations.
+Conjugating a single move by rotations realizes $10\to01$ on
+every consecutive pair in the $+a$ order. At a fixed number of
+marks these moves connect the undirected graph by adjacent
+exchanges. In this auxiliary graph of all directed hops,
+in-degree equals out-degree at each vertex because
+$01$ and $10$ occur equally often around a cycle. Thus the directed
+graph is strongly connected, as a source component could have no
+outgoing edge. Applying the inverting rotation $b$ times connects
+the two lifts. When $i\ge2$ we can bring marks to $c,0$ and erase
+both. This proves the component and accessibility assertions.
+
+\subsection{Radii and reversal}
+Suppose first that $a$ is odd. On single marks put
+\[
+            T e_j=e_{j-1\bmod b}+\one_{\{j=c\}}e_{b-1}.
+\]
+It replaces $e_c$ by $e_c+e_0$ and then rotates. In the exterior
+basis ordered by $0,a,\ldots,(b-1)a=c\bmod b$ the extra term
+moves the last position to the first, with sign $(-1)^{i-1}=1$,
+or vanishes upon collision. Rotation induces a cyclic permutation
+of the $i$ factors, also of positive sign. Thus $\bigwedge^i T$
+is the adjacency matrix on mark configurations within component
+$i$. Paths again lift uniquely from either word. In $\det(zI-T)$
+the directed cycles of lengths $b$ and $a$ intersect and are the
+only simple cycles. The determinant equals $z^b-1-z^{b-a}$.
+This proves the formula for $R_i$ as in Section~\ref{particles}.
+
+Reversing the word reverses the edges and interchanges $a$ and
+$c$ by~\eqref{legal}. The new mark at $b-1-j$ is $1-t_j$,
+since the cut indicator is reversed. Hence $i$ goes to $b-i$.
+For even $a$, both $b$ and $c$ are odd. The reversed polynomial
+$z^b-z^a-1$ has monic reciprocal $Q_{a,b}$. The product of all
+root moduli is one, so the largest $b-i$ moduli of the reversed
+polynomial have product $R_i$. This covers even $a$ as well.
+For $a=k$, $b=k+1$, reversing gives delay one and polynomial
+$p_k$. In the original graph $i=k-2j$, so $b-i=2j+1$ recovers
+the particle number of Section~\ref{particles}.
+
+\subsection{The largest component radius}
+For odd $a$ deform the root equation to $z^b=t(1+z^c)$ for
+$0\le t\le1$. Initially all roots are inside the unit disk.
+On the circle division by the conjugate equation gives
+$z^{2b-c}=z^{a+b}=1$. Conversely, at such a root of unity
+$1+z^c=2z^b\operatorname{Re}(z^b)$, so a crossing occurs at
+$t=1/(2\operatorname{Re}(z^b))$ when this value is in $(0,1]$.
+Each crossing is simple and outward since
+\[
+ \frac{t}{z}\frac{dz}{dt}=\left(b-\frac{cz^c}{1+z^c}\right)^{-1},
+ \qquad \operatorname{Re}\left(b-\frac{cz^c}{1+z^c}\right)
+                 = b-c/2>0 .
+\]
+As $\gcd(b,a+b)=1$, the values $z^b$ range over all $(a+b)$-th
+roots of unity. Strictly exterior roots at $t=1$ correspond to
+integers $|l|<(a+b)/6$. Their number is
+$m=1+2\lfloor(a+b-1)/6\rfloor$. Exactly when $6\mid a+b$ there
+is a further pair on the circle. The largest product over odd
+indices is therefore $\M(Q_{a,b})$, attained at $m$ and, with
+a boundary pair, also at $m+2$. These are precisely the indices
+in~\eqref{criterion}. Reversal preserves the radii and changes
+the sign of $3i-a-b$, proving the same criterion for even $a$.
+
+The products increase strictly up to the first maximum and decrease
+strictly after the last. Comparing the maximizing indices with
+the initial index $a$ proves Theorem~\ref{sectors} and gives
+\begin{equation}\label{test}
+ \lzero=\lambda\ \Longleftrightarrow\ b-2a\le3,\qquad
+ \lret=\lzero\ \Longleftrightarrow\ 2a-b\le3 .
+\end{equation}
+In particular, $a$ is the unique maximizing index exactly when
+$|b-2a|<3$.
+
+
+\section{Starting and ending at zero}\label{ends}
+\begin{proof}[Proof of Theorem~\ref{three}]
+In the $3$-adic setting pad the past with zeros, $x_i=0$ for
+$i<0$. The raw digit at $i$ is $x_i-x_{i-ga}+x_{i-gb}$.
+The first violation gives a digit $2$ modulo three, as
+in~\eqref{local}. Thus we have $g$ interleaved copies of $G(a,b)$
+on the residue classes modulo $g$, all starting at $0^b$.
+
+In the real setting put $x=2\sum_{j\ge1}x_j3^{-j}$ with binary
+$x_j$. Since $Mx\le1$ and $M>2\cdot3^{gb}/3$, the first $gb$
+digits vanish. We then have
+\[
+             Mx/2=\sum_{j\ge1}u_j3^{-j},
+        \qquad u_j=x_j-x_{j+ga}+x_{j+gb}.
+\]
+Suppose this equals $\sum_{j\ge1}y_j3^{-j}$ with binary $y_j$.
+At a first discrepancy the absolute difference is at least one.
+The compensating tail in units of that place is bounded by
+$\sum_{\ell\ge1}2/3^\ell=1$. Equality forces all subsequent raw
+digits to be $2$, or all to be $-1$. Either case forces a fixed
+value of $x_i$ and its opposite at $x_{i+ga}$ for every sufficiently
+large $i$, an impossibility. Thus admissibility is exactly the
+binary condition on all raw digits. Reading from left to right
+now gives $g$ copies of $G(b-a,b)$ from $0^b$.
+
+For either metric, length-$n$ cylinders have diameter at most
+$3^{-n}$ and distinct such cylinders have separation at least
+$3^{-n}$. Apply the proof of Lemma~\ref{paths} on each residue
+class. The prefix counts multiply, as do the cylinder masses for
+the product measure. The lengths sum to $n$ up to a fixed initial
+padding, so the exponential rate per digit is unchanged. This
+proves~\eqref{dimensions}.
+
+An integer with $n$ input positions needs another $gb$ zero digits
+to finish the output. Later raw digits vanish automatically.
+In a residue class with $m$ input positions we therefore need
+exactly a path of length $m+b$ from $0^b$ to itself. Every such
+path ends with $b$ zero bits. It stays in the initial component,
+which is primitive because of the loop at $0^b$. By
+Perron--Frobenius the count is asymptotic to $C\lret^{m+b}$ with
+$C>0$. Multiplying over the fixed $g$ residue classes gives
+\eqref{integers} with $C_M=(C\lret^b)^g$. Finally, reversal
+preserves the full radius and the initial component radius.
+Apply~\eqref{test} in both orientations to get the maximum,
+minimum and equality criterion.
+\end{proof}
+
+\section{A sharp gap and a component hypothesis}\label{gap}
+
+Wahba~\cite{W} considers the class (S) of integer polynomials
+$B(y)=\sum b_i y^i$ with $b_0=1$ and every subset sum of coefficients
+in $[-1,2]$. For $M=B(3^s)>1$ with $s\ge1$ integral, the positive
+coefficients sum to at most two and the negative coefficients
+sum to at least $-1$. A second positive term is necessary and
+must have the highest exponent. The possibilities are $1+3^v$
+and~\eqref{family}, after taking the gcd of the two exponents.
+Write $\varphi=(1+\sqrt5)/2$.
+
+\begin{theorem}\label{second}
+In class (S) the largest value of either dimension is
+$\log_3\varphi$, attained at $1+3^v$ and $1-3^g+3^{2g}$.
+The next largest is $\log_3\beta$, where $\beta>1$ solves
+$\beta^3-\beta^2-1=0$. It is attained exactly at the two reduced
+pairs $(1,3)$ and $(2,3)$, for all $g$. For $b\ge4$ even the
+unrestricted radius satisfies $\lambda<29/20<\beta$.
+\end{theorem}
+
+The $3$-adic golden examples and the general golden upper bound
+are in~\cite[Theorem~5.5]{AL} and~\cite[Theorems~2.4 and 6.2]{ABL}.
+For an extension of the golden bound to $3$-adic unit multipliers
+see~\cite{TI}. We include the first value to specify the domain
+of the second.
+
+\begin{proof}
+For $1+3^v$ the rule forbids consecutive ones within each residue
+class modulo $v$. This is immediate $3$-adically. In the real
+case the first $v$ digits vanish and the raw digits are
+$u_j=x_j+x_{j+v}$. A discrepancy from binary output can only
+be compensated by a tail of differences $+2$, since negative
+differences are at least $-1$. This requires $u_j=0$ at the
+discrepancy but $x_{j+v}=1$ by the tail, a contradiction.
+The Fibonacci matrix gives the rate $\varphi$. For~\eqref{family}
+with $b=2,3$, reversal reduces to $a=1$. Index one maximizes
+by~\eqref{criterion}. The largest modulus is the positive root
+of $z^b-z^{b-1}-1$ by the one-mark matrix, giving respectively
+$\varphi$ and $\beta$.
+
+Suppose $b\ge4$. By reversal take $a$ odd. Let
+$X=|Q_{a,b}(e^{i\theta})|^2$ for uniform $\theta$ in $[0,2\pi]$.
+Jensen gives $2\log\lambda=\E\log X$. Let $U$ be the polynomial
+of degree at most five matching $\log x$ and its first derivative
+at $1,4,8$. The Hermite remainder has the sign of the sixth
+derivative of $\log x$ times a square, so $\log x\le U(x)$ for
+$x>0$. For $D=\{1,4,8\}$, put
+$L_s(x)=\prod_{t\in D\setminus\{s\}}(x-t)/(s-t)$. Explicitly
+\[
+ U(x)=\sum_{s\in D}L_s(x)^2
+    \big[(1-2L_s'(s)(x-s))\log s+(x-s)/s\big].
+\]
+For $j<b$ distinct pairs $(u,v)$ in
+\[
+ Q_{a,b}(z)^j=\sum_{u+v\le j,\ u,v\ge0}
+       (-1)^{j-u}\binom ju\binom{j-u}v z^{bu+cv}
+\]
+give distinct exponents, since equality implies $b\mid v-v'$.
+By Parseval $\E X^j=\sum_{l=0}^j\binom jl^2\binom{2l}l$.
+The moments of orders zero to three are $1,3,15,93$.
+Combining like powers before summing coefficient squares for
+$j\ge b$ gives the following remaining entries, with $L=\log 2$.
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+$(b,a)$&$\E X^4$&$\E X^5$&$\E U(X)$\\\midrule
+$(4,1),(4,3)$&631&4463&$59431L/49392-905/9408$\\
+$(5,1)$&639&4663&$18457L/16464-143/3136$\\
+$(5,3)$&639&4673&$5651L/5292-1/252$\\
+$b\ge6$&639&4653&$86999L/74088-1231/14112$\\\bottomrule
+\end{tabular}
+\end{center}
+In every row $L<347/500$ gives $\E U(X)<37/50$. To check
+the bound on $L$, use the first three terms of
+$2\sum_{j\ge0}x^{2j+1}/(2j+1)$ at $x=1/3$ and a geometric tail.
+The first two terms at $x=9/49$ give $\log(29/20)>37/100$.
+The polynomial $z^3-z^2-1$ changes sign between $29/20$ and
+$3/2$. This gives $\lambda<29/20<\beta<3/2$.
+\end{proof}
+
+\subsection{The initial component and the Parry gap}
+In the notation of the Parry gap hypothesis (H) of~\cite{W},
+consider the two claims that the initial component is uniquely
+dominant and that its Parry measure $\mu_*$ satisfies
+$\epsilon=\mu_*([0^b1^b])\le1+\lambda-\lambda^2$.
+Here $\mu_*$ is the stationary measure of maximal entropy on
+that component. For every reduced pair with $b\ge3$,
+\begin{equation}\label{parry}
+        0<\epsilon\le\frac1{2b}<\frac14<1+\lambda-\lambda^2 .
+\end{equation}
+Indeed, $0^b1^b$ is realized by $b$ inverting steps in the initial
+component. Its cylinder has positive measure. The word has no
+proper nonempty prefix equal to a suffix, so $2b$ consecutive
+shifts of the cylinder are disjoint. Invariance gives the upper
+bound, and Theorem~\ref{second} gives the last inequality.
+
+By~\eqref{criterion} the two claims hold together on the interior
+$1<a<b-1$ exactly for $|b-2a|<3$. At $(2,7)$ the maximizing
+indices are $2,4$. At $(2,9)$ only $4$ maximizes, and only $2,0$
+are accessible. The counts of reachable vertices for $(2,9)$
+and $(7,9)$ are $74$ and $510$, respectively, as also observed
+by Wahba. At the boundary $(1,6)$, the positive root of
+$z^6-z^5-1$ gives the reachable radius $R_1$ while $R_3>R_1$
+in the full graph.
+
+Wahba~\cite{W} derives a branching limit under a dominance
+assumption. The following word asymptotic yields that limit
+also when two components tie or the initial component is subdominant.
+
+\begin{proposition}\label{words}
+Let $N(n)$ count length-$n$ binary words satisfying~\eqref{legal}
+on every window of length $b+1$, without prescribed endpoints.
+For some $C>0$,
+\[
+ N(n)\sim Cn^\delta\lambda^n,\qquad
+           \delta=\one_{\{b-2a\equiv3\bmod6\}} .
+\]
+If $B(n)$ counts such words having two right extensions, then
+\[
+       \lim_{n\to\infty}\frac{N(n-1)-B(n)}{N(n-1)}
+                         =1+\lambda-\lambda^2.
+\]
+\end{proposition}
+\begin{proof}
+For $n\ge b$ the word count is twice the number of mark paths
+of length $n-b$. Each mark component is primitive. To see this,
+use coordinates $U_n=S^{-n}t^{(n)}$ for the marks at time $n$.
+One may wait or make a legal hop along $(c+n,n)$ modulo $b$.
+Each edge in the $+a$ order is available once every $b$ steps.
+For $0<i<b$ take a block of $i$ consecutive marks in this order.
+Move each once, front first, waiting for the appropriate time.
+The resulting block has shifted by $+a$. Add waits to reach a
+length $L\equiv a\bmod b$. Then $S^LU_L=t^{(0)}$. The closed
+paths of lengths $L$ and $b$ (all waits) have coprime lengths.
+The extreme configurations have loops.
+
+There are two maximizing indices exactly when $b-2a\equiv3\bmod6$,
+and then they are adjacent in the component chain. For each
+interval of visited components the path generating function is
+a product of resolvents $(I-zA_i)^{-1}$ of their internal matrices
+with intervening transition matrices $zB_i$, summed over start
+and end states. Sum over intervals. On $|z|=1/\lambda$ the only
+possible pole is $1/\lambda$ by primitivity. Every maximizing
+block contributes a simple factor $(1-z\lambda)^{-1}$ with a
+strictly positive Perron projection. The highest order is
+$1+\delta$, with a positive coefficient since there is a path
+through all maximizing blocks. Partial fractions give the
+asymptotic. Finally, every word extends by inversion, whence
+$N(n+1)=N(n)+B(n)$ for $n\ge b$. Use $N(n+1)/N(n)\to\lambda$.
+\end{proof}
+
+
+\section{Joint limits of the dimensions}\label{limits}
+The reduced length $b$ controls the full entropy in the limit.
+The ratio of the two delays determines how much of it can be
+seen from an endpoint. Put
+\[
+ F(r,t)=\frac1{2\pi}\int_0^{2\pi}
+          \log^+\frac{|1-te^{i\theta}|}{t^r}\,d\theta,\qquad
+ H(r)=\inf_{0<t\le1} F(r,t),\qquad D_0=\frac{h_\infty}{\log3}.
+\]
+\begin{theorem}\label{limitthm}
+Let $b\to\infty$ along coprime pairs with $a/b\to r\in[0,1]$.
+Then
+\[
+ \log\lambda\to h_\infty,\qquad
+ \log\lzero\to H(r),\qquad
+ \log\lret\to H(\min(r,1-r)).
+\]
+The continuous function $H$ increases strictly from zero to
+$h_\infty$ on $[0,1/2]$ and is constant on $[1/2,1]$.
+The set of all limits of $(d_3(M),d_{\R}(M))$ as $b\to\infty$ is
+\[
+          ([0,D_0]\times\{D_0\})\ \cup\
+          (\{D_0\}\times[0,D_0]),\qquad D_0\approx0.29406730 .
+\]
+\end{theorem}
+\begin{proof}
+Write $r_b=a/b$. Applying Jensen to $tQ_{a,b}(z/t^{1/b})$ and
+reversing the angle gives, for $t>0$,
+\begin{align*}
+ J_b(t)&=\sum_{j=1}^b\log^+(t^{1/b}|\alpha_j|)\\
+       &=\frac1{2\pi}\int_0^{2\pi}
+           \log|1+(-1)^a t^{r_b}e^{ia\theta}-te^{ib\theta}|\,d\theta.
+\end{align*}
+We claim that
+\begin{equation}\label{variational}
+          \log\lzero=\inf_{0<t\le1}\{J_b(t)-r_b\log t\}.
+\end{equation}
+For each $i\le a$ the expression majorizes $\log R_i$, by summing
+the first $i$ terms without taking positive parts and using
+$\log t\le0$. If at most $a$ roots are strictly exterior, $t=1$
+gives equality at their number. That number has the parity of $a$
+by the crossing count and, in the even case, by reversal since
+the number on the circle is even. Otherwise take $t=|\alpha_a|^{-b}$
+to obtain exactly $\log R_a$.
+
+The pairs $((-1)^ae^{ia\theta},e^{ib\theta})$ converge in
+distribution to Haar measure on the two-torus. Indeed $pa+qb=0$
+for a fixed nonzero integer pair $(p,q)$ is impossible for all
+sufficiently large $b$ by coprimality. Use trigonometric
+polynomials and uniform approximation.
+
+To pass to logarithms, fix $t_0>0$ and $t_0\le t\le1$. When the
+modulus in $J_b(t)$ is less than $\eta<1$, the reverse triangle
+inequality gives
+\[
+      \big||1-te^{ib\theta}|-t^{r_b}\big|<\eta,\qquad
+      |1+t^2-2t\cos(b\theta)-t^{2r_b}|<3\eta .
+\]
+The probability that the cosine lies in any interval of length
+$u$ is $O(\sqrt u)$ by the arcsine density. The small-value
+probability is thus $O_{t_0}(\sqrt\eta)$, also for independent
+phases. Integrating with $\eta=e^{-s}$ over $s>L$ bounds the
+error of clipping the logarithm below at $-L$ by
+$O_{t_0}(e^{-L/2})$. The clipped integrands are continuous in
+the phases and both parameters on a compact set. A finite net
+therefore gives uniform convergence of the averages in $t$.
+Remove the clipping and integrate first in the first phase by
+Jensen. Uniformly on $[t_0,1]$ we obtain
+\[
+                   J_b(t)-r_b\log t\ \longrightarrow\ F(r,t).
+\]
+At $t=1$ this gives the full entropy limit. For $r>0$ the infimum
+in~\eqref{variational} can be restricted to a fixed compact
+interval since $J_b\ge0$, $J_b(1)\le\log3$ and eventually
+$r_b\ge r/2$. For $r=0$ the lower bound is zero and the limsup
+is at most $F(0,t)$ for every fixed $t>0$, tending to zero as
+$t\downarrow0$. This proves the limit of $\log\lzero$.
+
+The same compactness argument proves continuity of $H$ for $r>0$,
+using $F(r,t)\ge-r\log t$ by Jensen. The fixed-$t$ argument gives
+continuity at zero. Every $r$ occurs by taking prime $b$ and
+rounding $rb$ to the nearest integer in $[1,b-1]$. For $r>1/2$,
+\eqref{test} implies $H(r)=h_\infty$, hence also at $1/2$.
+For $r<1/2$ the left derivative of $F$ with respect to $\log t$
+at $t=1$ is $\tfrac23(1/2-r)>0$. Indeed on the arc
+$|1-e^{i\theta}|>1$ of relative length $2/3$ the derivative is
+$1/2-r$ and off its closure it is zero. Differentiation under
+the integral follows by bounded difference quotients, since on
+the positive part the modulus stays bounded away from zero near
+$t=1$. Thus $H(r)<h_\infty$ there. For $0\le r_1<r_2<1/2$ take
+a minimizer $t<1$ for $r_2$. Then $F(r_1,t)<F(r_2,t)$ by strict
+comparison on an arc about $\pi$. This proves strict increase.
+Apply Theorem~\ref{three} in the two orientations and use
+compactness of $[0,1]$ to obtain the remaining claims.
+\end{proof}
+
+\paragraph{Scope and reproducibility.}
+These results concern single multiplier intersections. They leave
+open the Erd\H{o}s problem on powers of two omitting the ternary
+digit $2$. The only computer-assisted step needed in the proofs
+is the finite comparison in Section~\ref{compare}. Running
+\texttt{python3 run\_checks.py} with Python 3.10 or later also
+checks small examples of the schedules, graph formulas, moment
+bounds and digit counts. These additional tests are illustrative.
+The source and verification files are available in the
+\href{https://github.com/ppadfoot/ternary-carry-graphs}{public repository}
+and on the
+\href{https://ppadfoot.github.io/ternary-carry-graphs/}{article page}.
+
+\paragraph{Disclosure.}
+OpenAI ChatGPT and Codex assisted with mathematical exploration,
+the preparation of proofs and text, verification software and
+internal review. This is a preprint. The arguments have not been
+formally verified in a proof assistant.
+
+\begin{thebibliography}{99}
+\bibitem{AL}
+W.~C. Abram and J.~C. Lagarias,
+Intersections of multiplicative translates of $3$-adic Cantor sets,
+\emph{J. Fractal Geom.} \textbf{1} (2014), 349--390.
+\href{https://doi.org/10.4171/JFG/11}{doi:10.4171/JFG/11}.
+
+\bibitem{ABL}
+W.~C. Abram, A. Bolshakov and J.~C. Lagarias,
+Intersections of multiplicative translates of $3$-adic Cantor sets II:
+Two infinite families,
+\emph{Exp. Math.} \textbf{26} (2017), 468--489.
+\href{https://doi.org/10.1080/10586458.2016.1205532}{doi:10.1080/10586458.2016.1205532}.
+\href{https://arxiv.org/abs/1508.05967}{arXiv:1508.05967}.
+
+\bibitem{GRST}
+N. Gozlan, C. Roberto, P.-M. Samson and P. Tetali,
+Transport proofs of some discrete variants of the
+Pr\'ekopa--Leindler inequality,
+\emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (5) \textbf{22}
+(2021), 1207--1232.
+\href{https://doi.org/10.2422/2036-2145.201906_002}{doi:10.2422/2036-2145.201906\_002}.
+
+\bibitem{TI}
+T. Iuzhakov,
+\emph{Zero dimension for the real exceptional set and vanishing
+$3$-adic nesting constants}, preprint, 2026.
+\href{https://github.com/ppadfoot/lagarias-zero-dimension/blob/b22af3eed71148ba086b942fd75db447d60cce7a/paper/lagarias_zero_dimension.pdf}{Manuscript at revision \texttt{b22af3e}}.
+
+\bibitem{LS}
+H. Li and K. Schmidt,
+Restricted permutations and permanents of infinite amenable groups,
+\emph{Groups Geom. Dyn.} \textbf{20} (2026), 1563--1615.
+\href{https://doi.org/10.4171/GGD/1004}{doi:10.4171/GGD/1004}.
+
+\bibitem{NCL}
+A. Nourhani, V.~H. Crespi and P.~E. Lammert,
+Communicating through a sea of frustration: Zero-temperature
+triangular Ising antiferromagnet on a cylinder,
+\emph{Phys. Rev. E} \textbf{98} (2018), 032107.
+\href{https://doi.org/10.1103/PhysRevE.98.032107}{doi:10.1103/PhysRevE.98.032107}.
+
+\bibitem{VG}
+J.-L. Verger-Gaugry,
+On the conjecture of Lehmer, limit Mahler measure of trinomials
+and asymptotic expansions,
+\emph{Unif. Distrib. Theory} \textbf{11} (2016), 79--139.
+\href{https://doi.org/10.1515/udt-2016-0006}{doi:10.1515/udt-2016-0006}.
+
+\bibitem{W}
+E.~A.~M.~S. Wahba,
+\emph{The Extremal Hausdorff Dimension of Cantor Multiplier
+Intersections and the Golden Mean Shift}, manuscript dated
+26 November 2026.
+\href{https://github.com/ezzasdf/erdos-problem-engine/blob/c20dcd98d8bb29de481f6be36004ca9d751c9f1a/paper/cantor_multiplier_dimension.tex\#L494-L499}{Source at revision \texttt{c20dcd9}, Parry gap hypothesis}.
+\end{thebibliography}
+\noindent\textsc{Timofei Iuzhakov}\quad
+\href{mailto:yuzhakovtimofei@gmail.com}{yuzhakovtimofei@gmail.com}
+
+\end{document}
